@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="panel">
+    <div class="section-header">
+      <div>
+        <h2>Upload Workbook</h2>
+        <p>Select a `.xlsx` file with the DE, EU, and US military dual-use sheets.</p>
+      </div>
+    </div>
+    <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data" class="upload-form">
+      <input type="file" name="file" accept=".xlsx" required>
+      <button type="submit">Upload and Combine</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="section-header">
+      <div>
+        <h2>History</h2>
+        <p>Previously uploaded and generated workbooks remain available here.</p>
+      </div>
+    </div>
+
+    {% if jobs %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Uploaded File</th>
+              <th>Combined File</th>
+              <th>Status</th>
+              <th>Rows</th>
+              <th>Errors</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for job in jobs %}
+              <tr>
+                <td>
+                  <a href="{{ url_for('download', job_id=job.id, kind='original') }}">
+                    {{ job.original_filename }}
+                  </a>
+                </td>
+                <td>
+                  {% if job.status == "complete" %}
+                    <a href="{{ url_for('download', job_id=job.id, kind='output') }}">
+                      {{ job.output_filename }}
+                    </a>
+                  {% else %}
+                    {{ job.error_message or "" }}
+                  {% endif %}
+                </td>
+                <td><span class="status {{ job.status }}">{{ job.status }}</span></td>
+                <td>{{ job.row_count }}</td>
+                <td>{{ job.error_count }}</td>
+                <td>{{ job.created_at_display }}</td>
+                <td>
+                  <form action="{{ url_for('delete_job', job_id=job.id) }}" method="post">
+                    <button class="danger" type="submit">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="empty">No files have been processed yet.</p>
+    {% endif %}
+  </section>
+{% endblock %}

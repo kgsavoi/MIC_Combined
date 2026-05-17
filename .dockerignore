@@ -1,0 +1,11 @@
+.git
+.venv
+.pytest_cache
+.playwright-cli
+__pycache__
+*.pyc
+data
+*.xlsx
+.~lock.*
+docs/superpowers/plans
+docs/superpowers/specs

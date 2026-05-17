@@ -1,0 +1,12 @@
+.venv/
+.claude/
+.pytest_cache/
+.playwright-cli/
+__pycache__/
+*.pyc
+data/
+*.xlsx
+*.sqlite
+*.db
+.env
+.~lock.*
