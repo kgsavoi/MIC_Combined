@@ -12,6 +12,22 @@ APP_USERNAME=admin APP_PASSWORD=password SECRET_KEY=dev-secret .venv/bin/flask -
 
 The app stores local files in `./data` by default.
 
+## Login Credentials
+
+The app uses one shared username and password. Change them by setting environment variables:
+
+```bash
+APP_USERNAME=their-username APP_PASSWORD='their-password' SECRET_KEY='long-random-secret' .venv/bin/flask --app app run
+```
+
+For Railway, update the service variables:
+
+- `APP_USERNAME`
+- `APP_PASSWORD`
+- `SECRET_KEY`
+
+After changing Railway variables, redeploy or restart the service so the app reads the new values. Use a different `SECRET_KEY` from the local example; it should be a long random value.
+
 ## Tests
 
 ```bash

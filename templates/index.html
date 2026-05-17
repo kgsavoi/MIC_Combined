@@ -8,9 +8,14 @@
         <p>Select a `.xlsx` file with the DE, EU, and US military dual-use sheets.</p>
       </div>
     </div>
-    <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data" class="upload-form">
+    <form id="upload-form" action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data" class="upload-form">
       <input type="file" name="file" accept=".xlsx" required>
-      <button type="submit">Upload and Combine</button>
+      <div class="upload-actions">
+        <button id="upload-submit" type="submit" data-processing-text="Processing...">Upload and Combine</button>
+        <span id="processing-indicator" class="processing-indicator" role="status" aria-live="polite" hidden>
+          Processing workbook. This can take 10-30 seconds.
+        </span>
+      </div>
     </form>
   </section>
 
@@ -59,7 +64,7 @@
                 <td>{{ job.created_at_display }}</td>
                 <td>
                   <form action="{{ url_for('delete_job', job_id=job.id) }}" method="post">
-                    <button class="danger" type="submit">Delete</button>
+                    <button class="danger compact-action" type="submit">Delete</button>
                   </form>
                 </td>
               </tr>

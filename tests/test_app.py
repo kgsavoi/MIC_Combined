@@ -85,6 +85,9 @@ def test_login_allows_access_to_index(tmp_path):
     index = client.get("/")
     assert index.status_code == 200
     assert b"Upload Workbook" in index.data
+    assert b'id="upload-form"' in index.data
+    assert b'id="processing-indicator"' in index.data
+    assert b'data-processing-text="Processing..."' in index.data
 
 
 def test_upload_processes_workbook_and_lists_downloads(tmp_path):
@@ -107,6 +110,7 @@ def test_upload_processes_workbook_and_lists_downloads(tmp_path):
     assert response.status_code == 200
     assert b"ecc_parts_report_Jan_2026.xlsx" in response.data
     assert b"ecc_parts_report_Jan_2026_combined.xlsx" in response.data
+    assert b'class="danger compact-action"' in response.data
 
     output_files = list((tmp_path / "outputs").glob("*_combined.xlsx"))
     assert len(output_files) == 1
