@@ -13,4 +13,4 @@ COPY . .
 
 RUN mkdir -p /app/data/uploads /app/data/outputs
 
-CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT:-8080} app:app"]
+CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT:-8080} --timeout ${GUNICORN_TIMEOUT:-180} app:app"]
